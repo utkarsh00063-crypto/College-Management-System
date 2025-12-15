@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>College Management System</title>
+
+    <!-- CSS PART -->
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            width: 60%;
+            margin: auto;
+            padding: 20px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+            width: 200px;
+        }
+
+        button {
+            padding: 8px 15px;
+            background: green;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 15px;
+            border-collapse: collapse;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid black;
+            padding: 8px;
+        }
+
+        pre {
+            background: #eee;
+            padding: 10px;
+            text-align: left;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>College Management System</h1>
+
+    <div class="container">
+        <h2>Student Registration</h2>
+
+        <form onsubmit="return addStudent()">
+            <input type="text" id="name" placeholder="Student Name" required>
+            <input type="text" id="roll" placeholder="Roll Number" required>
+            <input type="text" id="course" placeholder="Course" required><br><br>
+            <button type="submit">Add Student</button>
+        </form>
+
+        <h2>Student List</h2>
+        <table>
+            <tr>
+                <th>Name</th>
+                <th>Roll No</th>
+                <th>Course</th>
+            </tr>
+            <tbody id="studentTable"></tbody>
+        </table>
+
+        <h2>Java Backend Code (For Explanation)</h2>
+        <pre>
+class Student {
+    String name;
+    String roll;
+    String course;
+
+    Student(String name, String roll, String course) {
+        this.name = name;
+        this.roll = roll;
+        this.course = course;
+    }
+}
+
+import java.util.ArrayList;
+
+public class CollegeManagement {
+    static ArrayList<Student> students = new ArrayList<>();
+
+    public static void addStudent(String name, String roll, String course) {
+        students.add(new Student(name, roll, course));
+        System.out.println("Student Added");
+    }
+}
+    </pre>
+    </div>
+
+    <!-- JAVASCRIPT PART -->
+    <script>
+        function addStudent() {
+            let name = document.getElementById("name").value;
+            let roll = document.getElementById("roll").value;
+            let course = document.getElementById("course").value;
+
+            let table = document.getElementById("studentTable");
+            let row = table.insertRow();
+
+            row.insertCell(0).innerHTML = name;
+            row.insertCell(1).innerHTML = roll;
+            row.insertCell(2).innerHTML = course;
+
+            document.getElementById("name").value = "";
+            document.getElementById("roll").value = "";
+            document.getElementById("course").value = "";
+
+            return false;
+        }
+    </script>
+
+</body>
+
+</html>
